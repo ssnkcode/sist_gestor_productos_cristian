@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Producto - Sistema de Gestión</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .codigo-group {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        
+        .codigo-input {
+            flex: 1;
+        }
+        
+        .verificar-btn {
+            padding: 14px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .verificar-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .mensaje-codigo {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .mensaje-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .mensaje-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e1e5e9;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>➕ Nuevo Producto</h1>
+            <p>Complete todos los campos para agregar un nuevo producto al inventario</p>
+        </div>
+        
+        <form id="form-nuevo-producto">
+            <div class="form-grid">
+                <!-- Código de Barras -->
+                <div class="form-group full-width">
+                    <label for="codigo-barras">Código de Barras *</label>
+                    <div class="codigo-group">
+                        <div class="codigo-input">
+                            <input type="text" id="codigo-barras" placeholder="Ej: 7501234567890" required>
+                        </div>
+                        <button type="button" class="verificar-btn" onclick="verificarCodigo()">
+                            🔍 Verificar
+                        </button>
+                    </div>
+                    <div id="codigo-mensaje" class="mensaje-codigo"></div>
+                </div>
+                
+                <!-- Nombre del Producto -->
+                <div class="form-group full-width">
+                    <label for="nombre-producto">Nombre del Producto *</label>
+                    <input type="text" id="nombre-producto" placeholder="Ej: Laptop HP Pavilion" required>
+                </div>
+                
+                <!-- Categoría -->
+                <div class="form-group">
+                    <label for="categoria-select">Categoría</label>
+                    <select id="categoria-select">
+                        <option value="">Seleccionar categoría</option>
+                        <!-- Las categorías se cargarán con JavaScript -->
+                    </select>
+                </div>
+                
+                <!-- Proveedor -->
+                <div class="form-group">
+                    <label for="proveedor-select">Proveedor</label>
+                    <select id="proveedor-select">
+                        <option value="">Seleccionar proveedor</option>
+                        <!-- Los proveedores se cargarán con JavaScript -->
+                    </select>
+                </div>
+                
+                <!-- Precio y Costo -->
+                <div class="form-group">
+                    <label for="precio-venta">Precio de Venta ($) *</label>
+                    <input type="number" id="precio-venta" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="costo">Costo ($) *</label>
+                    <input type="number" id="costo" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+                
+                <!-- Stock -->
+                <div class="form-group">
+                    <label for="stock-inicial">Stock Inicial *</label>
+                    <input type="number" id="stock-inicial" min="0" placeholder="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stock-minimo">Stock Mínimo *</label>
+                    <input type="number" id="stock-minimo" min="0" placeholder="10" required>
+                </div>
+                
+                <!-- URL del Proveedor -->
+                <div class="form-group full-width">
+                    <label for="url-proveedor">URL del Proveedor</label>
+                    <input type="url" id="url-proveedor" placeholder="https://proveedor.com/producto...">
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" onclick="cancelar()">
+                    ❌ Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary" id="btn-guardar">
+                    💾 Guardar Producto
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Área para notificaciones -->
+    <div id="notification-area"></div>
+    
+    <script>
+        // URL de tu backend (¡CAMBIA EL PUERTO SI ES DIFERENTE!)
+        const API_URL = 'http://localhost:3000/api';
+        
+        // Mostrar notificación
+        function mostrarNotificacion(mensaje, tipo = 'success') {
+            const area = document.getElementById('notification-area');
+            const notif = document.createElement('div');
+            notif.className = `notification ${tipo}`;
+            notif.textContent = mensaje;
+            area.appendChild(notif);
+            
+            // Auto-eliminar después de 5 segundos
+            setTimeout(() => {
+                notif.remove();
+            }, 5000);
+        }
+        
+        // Cuando cargue la página, llenar los dropdowns
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔄 Cargando datos del backend...');
+            cargarCategorias();
+            cargarProveedores();
+        });
+        
+        // Cargar categorías para el dropdown
+        async function cargarCategorias() {
+            try {
+                const response = await fetch(`${API_URL}/categorias`);
+                if (!response.ok) throw new Error('Error al cargar categorías');
+                
+                const categorias = await response.json();
+                const select = document.getElementById('categoria-select');
+                
+                // Limpiar opciones excepto la primera
+                while (select.options.length > 1) {
+                    select.remove(1);
+                }
+                
+                // Agregar categorías
+                categorias.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.nombre;
+                    select.appendChild(option);
+                });
+                
+                console.log(`✅ ${categorias.length} categorías cargadas`);
+            } catch (error) {
+                console.error('Error cargando categorías:', error);
+                mostrarNotificacion('Error al cargar categorías', 'error');
+            }
+        }
+        
+        // Cargar proveedores para el dropdown
+        async function cargarProveedores() {
+            try {
+                const response = await fetch(`${API_URL}/proveedores`);
+                if (!response.ok) throw new Error('Error al cargar proveedores');
+                
+                const proveedores = await response.json();
+                const select = document.getElementById('proveedor-select');
+                
+                // Limpiar opciones excepto la primera
+                while (select.options.length > 1) {
+                    select.remove(1);
+                }
+                
+                // Agregar proveedores
+                proveedores.forEach(prov => {
+                    const option = document.createElement('option');
+                    option.value = prov.id;
+                    option.textContent = prov.nombre;
+                    select.appendChild(option);
+                });
+                
+                console.log(`✅ ${proveedores.length} proveedores cargados`);
+            } catch (error) {
+                console.error('Error cargando proveedores:', error);
+                mostrarNotificacion('Error al cargar proveedores', 'error');
+            }
+        }
+        
+        // Verificar si el código de barras ya existe
+        async function verificarCodigo() {
+            const codigo = document.getElementById('codigo-barras').value.trim();
+            const mensaje = document.getElementById('codigo-mensaje');
+            
+            if (!codigo) {
+                mostrarNotificacion('Ingresa un código de barras primero', 'error');
+                return;
+            }
+            
+            // Mostrar loading
+            mensaje.textContent = '🔍 Verificando...';
+            mensaje.className = 'mensaje-codigo';
+            
+            try {
+                const response = await fetch(`${API_URL}/productos/verificar/${codigo}`);
+                const data = await response.json();
+                
+                if (data.existe) {
+                    mensaje.textContent = `⚠️ Ya existe: "${data.producto.nombre}"`;
+                    mensaje.className = 'mensaje-codigo mensaje-error';
+                } else {
+                    mensaje.textContent = '✅ Código disponible';
+                    mensaje.className = 'mensaje-codigo mensaje-success';
+                }
+            } catch (error) {
+                console.error('Error verificando código:', error);
+                mensaje.textContent = '❌ Error al verificar código';
+                mensaje.className = 'mensaje-codigo mensaje-error';
+            }
+        }
+        
+        // Enviar formulario
+        document.getElementById('form-nuevo-producto').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btnGuardar = document.getElementById('btn-guardar');
+            const originalText = btnGuardar.innerHTML;
+            
+            // Recoger datos del formulario
+            const datos = {
+                codigo_barras: document.getElementById('codigo-barras').value.trim(),
+                nombre: document.getElementById('nombre-producto').value.trim(),
+                categoria_id: document.getElementById('categoria-select').value || null,
+                proveedor_id: document.getElementById('proveedor-select').value || null,
+                precio_venta: parseFloat(document.getElementById('precio-venta').value),
+                costo: parseFloat(document.getElementById('costo').value),
+                stock_inicial: parseInt(document.getElementById('stock-inicial').value),
+                stock_minimo: parseInt(document.getElementById('stock-minimo').value),
+                url_proveedor: document.getElementById('url-proveedor').value.trim() || null
+            };
+            
+            // Validaciones
+            if (!datos.codigo_barras || !datos.nombre) {
+                mostrarNotificacion('Código de barras y nombre son requeridos', 'error');
+                return;
+            }
+            
+            if (datos.precio_venta <= 0 || datos.costo <= 0) {
+                mostrarNotificacion('Precio y costo deben ser mayores a 0', 'error');
+                return;
+            }
+            
+            if (datos.stock_inicial < 0 || datos.stock_minimo < 0) {
+                mostrarNotificacion('Los valores de stock no pueden ser negativos', 'error');
+                return;
+            }
+            
+            // Mostrar loading
+            btnGuardar.innerHTML = '⏳ Guardando...';
+            btnGuardar.classList.add('loading');
+            btnGuardar.disabled = true;
+            
+            try {
+                // Enviar al backend
+                const response = await fetch(`${API_URL}/productos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Error desconocido');
+                }
+                
+                // Éxito
+                mostrarNotificacion(
+                    `✅ Producto "${result.data.nombre}" creado exitosamente\nID: ${result.data.id}`,
+                    'success'
+                );
+                
+                // Limpiar formulario
+                document.getElementById('form-nuevo-producto').reset();
+                document.getElementById('codigo-mensaje').textContent = '';
+                document.getElementById('codigo-mensaje').className = 'mensaje-codigo';
+                
+                console.log('Producto creado:', result);
+                
+                // Opcional: Redirigir o actualizar
+                // window.location.href = 'lista-productos.html';
+                
+            } catch (error) {
+                console.error('Error al crear producto:', error);
+                mostrarNotificacion(`❌ Error: ${error.message}`, 'error');
+            } finally {
+                // Restaurar botón
+                btnGuardar.innerHTML = originalText;
+                btnGuardar.classList.remove('loading');
+                btnGuardar.disabled = false;
+            }
+        });
+        
+        // Función cancelar
+        function cancelar() {
+            if (confirm('¿Seguro que quieres cancelar? Se perderán los datos no guardados.')) {
+                document.getElementById('form-nuevo-producto').reset();
+                document.getElementById('codigo-mensaje').textContent = '';
+                document.getElementById('codigo-mensaje').className = 'mensaje-codigo';
+                mostrarNotificacion('Formulario cancelado', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Productos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <h1>Gestión Productos</h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#productos" class="nav-link" data-page="productos">
+                        <i class="fas fa-box"></i>
+                        <span>Productos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#ventas" class="nav-link" data-page="ventas">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Ventas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#inventario" class="nav-link" data-page="inventario">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#proveedores" class="nav-link" data-page="proveedores">
+                        <i class="fas fa-truck"></i>
+                        <span>Proveedores</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#importar" class="nav-link" data-page="importar">
+                        <i class="fas fa-file-import"></i>
+                        <span>Importar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reportes" class="nav-link" data-page="reportes">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reportes</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <div class="user-details">
+                    <h4>Admin User</h4>
+                    <span>Administrador</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Header dinámico -->
+            <header class="header">
+                <h2 class="page-title">Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btnNuevoProducto">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </button>
+                    <button class="btn btn-secondary" id="btnEscanear">
+                        <i class="fas fa-barcode"></i> Escanear
+                    </button>
+                    <button class="btn btn-success" id="btnExportar">
+                        <i class="fas fa-file-export"></i> Exportar
+                    </button>
+                </div>
+            </header>
+
+            <!-- Contenido dinámico por página -->
+            <div id="pageContent">
+                <!-- Dashboard Page -->
+                <section id="dashboardPage" class="page active">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Productos Totales</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">1,247</p>
+                                <p class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 12% este mes
+                                </p>
+                                <p>Productos diferentes en inventario</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Valor Inventario</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">$245,890</p>
+                                <p class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 8% este mes
+                                </p>
+                                <p>Valor total del inventario</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Stock Bajo</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">42</p>
+                                <p class="stat-change negative">
+                                    <i class="fas fa-arrow-up"></i> 5% esta semana
+                                </p>
+                                <p>Productos bajo stock mínimo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Ventas Hoy</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">$8,425</p>
+                                <p class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 15% vs ayer
+                                </p>
+                                <p>Total de ventas del día</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Productos con Stock Bajo</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Buscar producto...">
+                            </div>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Stock Actual</th>
+                                    <th>Stock Mínimo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PRD-001</td>
+                                    <td>Laptop Dell XPS 13</td>
+                                    <td>Electrónicos</td>
+                                    <td>3</td>
+                                    <td>10</td>
+                                    <td><span class="status low-stock">Bajo Stock</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PRD-045</td>
+                                    <td>Mouse Inalámbrico Logitech</td>
+                                    <td>Accesorios</td>
+                                    <td>5</td>
+                                    <td>15</td>
+                                    <td><span class="status low-stock">Bajo Stock</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PRD-078</td>
+                                    <td>Monitor Samsung 24"</td>
+                                    <td>Electrónicos</td>
+                                    <td>2</td>
+                                    <td>8</td>
+                                    <td><span class="status low-stock">Bajo Stock</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PRD-112</td>
+                                    <td>Teclado Mecánico RGB</td>
+                                    <td>Accesorios</td>
+                                    <td>4</td>
+                                    <td>12</td>
+                                    <td><span class="status low-stock">Bajo Stock</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Productos Page -->
+                <section id="productosPage" class="page" style="display: none;">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Todos los Productos</h3>
+                            <div class="header-actions">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Buscar por nombre, código...">
+                                </div>
+                                <button class="btn btn-primary" id="btnAgregarProducto">
+                                    <i class="fas fa-plus"></i> Agregar Producto
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio Venta</th>
+                                    <th>Costo</th>
+                                    <th>Stock</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productosTableBody">
+                                <!-- Productos se cargarán dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Ventas Page -->
+                <section id="ventasPage" class="page" style="display: none;">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Carrito de Compras</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">5</p>
+                                <p>Productos en el carrito</p>
+                                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                                    <i class="fas fa-cash-register"></i> Ver Carrito
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Ventas del Día</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p class="stat-number">24</p>
+                                <p>Ventas realizadas hoy</p>
+                                <button class="btn btn-success" style="margin-top: 1rem; width: 100%;">
+                                    <i class="fas fa-history"></i> Ver Historial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Últimas Ventas</h3>
+                            <button class="btn btn-primary" id="btnNuevaVenta">
+                                <i class="fas fa-plus"></i> Nueva Venta
+                            </button>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket</th>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Productos</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>TKT-001245</td>
+                                    <td>15/10/2023 14:30</td>
+                                    <td>Cliente Retail</td>
+                                    <td>3 productos</td>
+                                    <td>$1,245.50</td>
+                                    <td><span class="status in-stock">Completada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>TKT-001244</td>
+                                    <td>15/10/2023 13:15</td>
+                                    <td>Cliente Mayorista</td>
+                                    <td>8 productos</td>
+                                    <td>$3,890.00</td>
+                                    <td><span class="status in-stock">Completada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Inventario Page -->
+                <section id="inventarioPage" class="page" style="display: none;">
+                    <div class="inventory-stats">
+                        <div class="stat-card total-products">
+                            <div class="number">1,247</div>
+                            <p>Productos Totales</p>
+                        </div>
+                        <div class="stat-card inventory-value">
+                            <div class="number">$245,890</div>
+                            <p>Valor Inventario</p>
+                        </div>
+                        <div class="stat-card low-stock">
+                            <div class="number">42</div>
+                            <p>Stock Bajo</p>
+                        </div>
+                        <div class="stat-card rotation">
+                            <div class="number">2.4</div>
+                            <p>Rotación Promedio</p>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Detalle de Inventario</h3>
+                            <div class="header-actions">
+                                <button class="btn btn-success">
+                                    <i class="fas fa-file-excel"></i> Exportar Excel
+                                </button>
+                                <button class="btn btn-warning">
+                                    <i class="fas fa-file-pdf"></i> Exportar PDF
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-print"></i> Imprimir
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Stock Actual</th>
+                                    <th>Stock Mínimo</th>
+                                    <th>Costo Unitario</th>
+                                    <th>Valor Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PRD-001</td>
+                                    <td>Laptop Dell XPS 13</td>
+                                    <td>Electrónicos</td>
+                                    <td>3</td>
+                                    <td>10</td>
+                                    <td>$1,200.00</td>
+                                    <td>$3,600.00</td>
+                                </tr>
+                                <tr>
+                                    <td>PRD-002</td>
+                                    <td>Monitor Samsung 27"</td>
+                                    <td>Electrónicos</td>
+                                    <td>15</td>
+                                    <td>5</td>
+                                    <td>$350.00</td>
+                                    <td>$5,250.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Proveedores Page -->
+                <section id="proveedoresPage" class="page" style="display: none;">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Proveedores</h3>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Nuevo Proveedor
+                            </button>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Contacto</th>
+                                    <th>Productos</th>
+                                    <th>Última Actualización</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ElectroSupply S.A.</td>
+                                    <td>contacto@electrosupply.com</td>
+                                    <td>45 productos</td>
+                                    <td>Hace 2 días</td>
+                                    <td><span class="status in-stock">Activo</span></td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm">
+                                            <i class="fas fa-sync"></i> Actualizar
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="scanner-container">
+                        <div class="scanner-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Actualizar Precios desde Proveedor</h3>
+                        <p>Pega la URL del proveedor para actualizar automáticamente los precios de los productos</p>
+                        <div class="search-box" style="width: 100%; max-width: 500px; margin: 0 auto;">
+                            <input type="text" placeholder="https://proveedor.com/productos...">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-sync"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Importar Page -->
+                <section id="importarPage" class="page" style="display: none;">
+                    <div class="cards-grid">
+                        <div class="card" onclick="mostrarModalImportar('excel')" style="cursor: pointer;">
+                            <div class="card-header">
+                                <h3 class="card-title">Importar Excel</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-file-excel"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p>Importar productos desde archivos .xlsx o .xls</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card" onclick="mostrarModalImportar('pdf')" style="cursor: pointer;">
+                            <div class="card-header">
+                                <h3 class="card-title">Importar PDF</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p>Extraer datos de productos desde archivos PDF</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card" onclick="mostrarModalImportar('ocr')" style="cursor: pointer;">
+                            <div class="card-header">
+                                <h3 class="card-title">Importar con OCR</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p>Usar reconocimiento óptico para documentos escaneados</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reportes Page -->
+                <section id="reportesPage" class="page" style="display: none;">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Reporte de Ventas</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p>Generar reportes de ventas por período, producto o categoría</p>
+                                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                                    <i class="fas fa-download"></i> Generar Reporte
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Auditoría</h3>
+                                <div class="card-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <p>Ver historial de cambios en productos, precios y stock</p>
+                                <button class="btn btn-success" style="margin-top: 1rem; width: 100%;">
+                                    <i class="fas fa-search"></i> Ver Auditoría
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Nuevo Producto -->
+    <div class="modal" id="modalProducto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Producto</h3>
+                <button class="close-modal" onclick="cerrarModal('modalProducto')">&times;</button>
+            </div>
+            
+            <form id="formProducto">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Código de Barras</label>
+                        <input type="text" class="form-control" id="codigoBarras" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre del Producto</label>
+                        <input type="text" class="form-control" id="nombreProducto" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Categoría</label>
+                        <select class="form-control" id="categoria" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="electronica">Electrónica</option>
+                            <option value="accesorios">Accesorios</option>
+                            <option value="oficina">Oficina</option>
+                            <option value="hogar">Hogar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Proveedor</label>
+                        <select class="form-control" id="proveedor">
+                            <option value="">Seleccionar proveedor</option>
+                            <option value="1">ElectroSupply S.A.</option>
+                            <option value="2">TecnoImport</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Precio de Venta ($)</label>
+                        <input type="number" class="form-control" id="precioVenta" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Costo ($)</label>
+                        <input type="number" class="form-control" id="costo" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Stock Inicial</label>
+                        <input type="number" class="form-control" id="stockInicial" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Stock Mínimo</label>
+                        <input type="number" class="form-control" id="stockMinimo" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">URL del Proveedor</label>
+                    <input type="url" class="form-control" id="urlProveedor" placeholder="https://proveedor.com/producto...">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalProducto')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Producto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Escanear -->
+    <div class="modal" id="modalEscanear">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Escanear Código de Barras</h3>
+                <button class="close-modal" onclick="cerrarModal('modalEscanear')">&times;</button>
+            </div>
+            
+            <div class="scanner-container" style="padding: var(--spacing-md);">
+                <div class="scanner-icon">
+                    <i class="fas fa-barcode"></i>
+                </div>
+                <h3>Escanear Producto</h3>
+                <p>Use el lector de código de barras o ingrese manualmente el código</p>
+                
+                <div class="form-group" style="width: 100%; max-width: 400px; margin: 0 auto;">
+                    <input type="text" class="form-control" id="codigoManual" placeholder="Ingrese código de barras">
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-search"></i> Buscar Producto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Importar -->
+    <div class="modal" id="modalImportar">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalImportarTitle">Importar Productos</h3>
+                <button class="close-modal" onclick="cerrarModal('modalImportar')">&times;</button>
+            </div>
+            
+            <div id="importarContent">
+                <!-- Contenido dinámico según el tipo de importación -->
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
